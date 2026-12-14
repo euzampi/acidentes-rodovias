@@ -1,0 +1,38 @@
+// Medidas DAX do painel (tabela _Medidas), organizadas em pastas
+
+// Base
+Acidentes = COUNTROWS ( acidentes )
+Mortos = SUM ( acidentes[mortos] )
+Feridos graves = SUM ( acidentes[feridos_graves] )
+
+// Indicadores
+Mortos por 100 acidentes = DIVIDE ( [Mortos], [Acidentes] ) * 100
+% mortes à noite =
+    DIVIDE ( CALCULATE ( [Mortos], acidentes[fase_dia] = "Plena Noite" ), [Mortos] )
+
+// Tempo (inteligência de tempo com a tabela Calendario)
+Mortos ano anterior = CALCULATE ( [Mortos], SAMEPERIODLASTYEAR ( Calendario[Date] ) )
+Variação mortos % = DIVIDE ( [Mortos] - [Mortos ano anterior], [Mortos ano anterior] )
+
+// Ranking dos trechos de 10 km (o km reinicia em cada UF, por isso trecho + UF)
+// Coluna calculada: trecho_uf = acidentes[trecho] & " (" & acidentes[uf] & ")"
+Ranking trecho =
+    IF (
+        ISINSCOPE ( acidentes[trecho_uf] ),
+        RANKX ( ALLSELECTED ( acidentes[trecho_uf] ), [Mortos], , DESC, DENSE )
+    )
+
+// Cartões (texto, para mostrar o número completo em pt-BR)
+KPI Acidentes = FORMAT ( [Acidentes], "#,0" )
+KPI Mortos = FORMAT ( [Mortos], "#,0" )
+KPI Mortos por 100 = SUBSTITUTE ( FORMAT ( [Mortos por 100 acidentes], "0.0" ), ".", "," )
+KPI Variação =
+    IF (
+        NOT HASONEVALUE ( Calendario[Ano] ),
+        "escolha um ano",
+        IF (
+            ISBLANK ( [Mortos ano anterior] ),
+            "sem ano anterior",
+            SUBSTITUTE ( FORMAT ( [Variação mortos %], "+0.0%;-0.0%;0.0%" ), ".", "," )
+        )
+    )

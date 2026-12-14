@@ -1,0 +1,47 @@
+{
+  "name": "Executivo Rodovias",
+  "dataColors": ["#C0392B", "#94A3B8", "#0B2545", "#F59E0B", "#1D9BF0", "#16A34A", "#8B5CF6", "#64748B"],
+  "foreground": "#0F172A",
+  "foregroundNeutralSecondary": "#475569",
+  "foregroundNeutralTertiary": "#94A3B8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F3F5F9",
+  "backgroundNeutral": "#E2E8F0",
+  "tableAccent": "#0B2545",
+  "good": "#16A34A",
+  "neutral": "#F59E0B",
+  "bad": "#C0392B",
+  "maximum": "#C0392B",
+  "center": "#FDE2DC",
+  "minimum": "#FFFFFF",
+  "textClasses": {
+    "callout": {"fontSize": 30, "fontFace": "Segoe UI Semibold", "color": "#0F172A"},
+    "title": {"fontSize": 12, "fontFace": "Segoe UI Semibold", "color": "#0F172A"},
+    "header": {"fontSize": 10, "fontFace": "Segoe UI Semibold", "color": "#0F172A"},
+    "label": {"fontSize": 9, "fontFace": "Segoe UI", "color": "#475569"}
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{"show": false, "transparency": 100}],
+        "border": [{"show": false}],
+        "dropShadow": [{"show": false}],
+        "title": [{"show": false}],
+        "visualHeader": [{"show": true}]
+      }
+    },
+    "card": {
+      "*": {
+        "categoryLabels": [{"show": false}],
+        "labels": [{"fontSize": 30, "color": {"solid": {"color": "#0F172A"}}}]
+      }
+    },
+    "slicer": {
+      "*": {
+        "data": [{"mode": "Dropdown"}],
+        "header": [{"show": true, "fontColor": {"solid": {"color": "#B0C4DE"}}, "textSize": 9}],
+        "items": [{"fontColor": {"solid": {"color": "#0F172A"}}, "background": {"solid": {"color": "#FFFFFF"}}, "textSize": 10}]
+      }
+    }
+  }
+}
